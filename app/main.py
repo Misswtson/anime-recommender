@@ -1,6 +1,12 @@
 from fastapi import FastAPI
-from app.api import auth
+from app.core.config import settings
 
-app = FastAPI(title="Anime Recommender API")
+app = FastAPI(
+    title="Anime Recommendation API",
+    version="1.0.0"
+)
 
-app.include_router(auth.router, prefix="/auth", tags=["Auth"])
+@app.get("/")
+def root():
+    return {"message": "Anime Recommender API Running"}
+
